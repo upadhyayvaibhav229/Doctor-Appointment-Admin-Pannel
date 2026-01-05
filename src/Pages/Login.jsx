@@ -1,44 +1,34 @@
 import React, { useState } from "react";
-import { useAdminContext } from "../Contexts/AdminContext";
-import axios from "axios";
 import { toast } from "react-toastify";
-import '../App.css';
+import "../App.css";
 
 const Login = () => {
   const [state, setState] = useState("Admin");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState(""); // fixed: use lowercase 'password'
-  const [loading, setLoading] = useState(false); // new loader state
-  const { setAdminToken, backendUrl } = useAdminContext();
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const onSubmitHandler = async (e) => {
+  const onSubmitHandler = (e) => {
     e.preventDefault();
-    setLoading(true); // show loader immediately
+    setLoading(true);
 
-    try {
-      if (state === "Admin") {
-        const { data } = await axios.post(`${backendUrl}/api/admin/login`, {
-          email,
-          password,
-        });
-
-        if (data.success) {
-          toast.success("Admin login successful");
-          setAdminToken(data.token);
-          localStorage.setItem("adminToken", data.token);
-
-          setTimeout(() => {
-            window.location.href = "/";
-          }, 1500); // wait for loader animation
-        } else {
-          setLoading(false);
-        }
+    // Fake auth delay
+    setTimeout(() => {
+      if (!email || !password) {
+        toast.error("Please enter email and password");
+        setLoading(false);
+        return;
       }
-    } catch (err) {
-      setLoading(false); // hide loader on error
-      console.error("Login Error:", err.response?.data || err.message);
-      alert(err.response?.data?.message || "Login failed");
-    }
+
+      // Fake success login
+      toast.success(`${state} login successful`);
+
+      // Optional: store fake token
+      localStorage.setItem("adminToken", "frontend-demo-token");
+
+      // Redirect
+      window.location.href = "/";
+    }, 1200);
   };
 
   if (loading) {
@@ -59,21 +49,22 @@ const Login = () => {
           <span className="text-blue-700">{state}</span> Login
         </p>
 
-        <div className="input-container flex flex-col gap-2">
-          <label htmlFor="email">Email</label>
+        <div className="flex flex-col gap-2">
+          <label>Email</label>
           <input
             type="email"
+            value={email}
             onChange={(e) => setEmail(e.target.value)}
-            id="email"
             className="border border-gray-300 rounded-md p-2 w-full"
           />
         </div>
-        <div className="input-container flex flex-col gap-2">
-          <label htmlFor="password">Password</label>
+
+        <div className="flex flex-col gap-2">
+          <label>Password</label>
           <input
             type="password"
+            value={password}
             onChange={(e) => setPassword(e.target.value)}
-            id="password"
             className="border border-gray-300 rounded-md p-2 w-full"
           />
         </div>
@@ -85,10 +76,10 @@ const Login = () => {
           Login
         </button>
 
-        <div className="flex justify-between items-center mt-4">
+        <div className="flex justify-between items-center mt-4 text-sm">
           {state === "Admin" ? (
             <p>
-              Doctors Login?{" "}
+              Doctor Login?{" "}
               <span
                 onClick={() => setState("Doctor")}
                 className="text-blue-700 cursor-pointer"
@@ -114,3 +105,4 @@ const Login = () => {
 };
 
 export default Login;
+  

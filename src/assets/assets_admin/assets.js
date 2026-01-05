@@ -11,8 +11,13 @@ import tick_icon from './tick_icon.svg'
 import appointments_icon from './appointments_icon.svg'
 import earning_icon from './earning_icon.svg'
 import patients_icon from './patients_icon.svg'
-
+import doc1 from './doc7.png'
+import doc2 from './doc8.png'
+import doc3 from './doc9.png'
 export const assets = {
+    doc1,
+    doc2,
+    doc3,
     add_icon,
     admin_logo,
     appointment_icon,
