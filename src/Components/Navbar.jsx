@@ -1,7 +1,9 @@
 import React from "react";
-import { assets } from "../../../Fronted/src/assets/assets/assets";
+// import { assets } from "../../assets/assets/assets";
+
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
+import { assets } from "../assets/assets_admin/assets";
 
 const Navbar = () => {
   const navigate = useNavigate();
